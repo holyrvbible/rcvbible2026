@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 import type { LocaleBookNames } from "./localeTypes";
 import { BkAbbr } from "./bibleMetadata";
+import { useBookNames } from "./useBookNames";
 
 export type LookupMap = Map<string, BkAbbr>;
 
@@ -17,6 +18,32 @@ export function useTryGetBkAbbr(bookNames: LocaleBookNames | undefined) {
       return tryGetBkAbbr(bkAnyName, lookupMap);
     },
     [lookupMap],
+  ) satisfies TryGetBkAbbrFn;
+
+  return tryGetBkAbbrFn;
+}
+
+export function useTryGetBkAbbrForAnyLocale() {
+  const enBookNames = useBookNames("en-US");
+  const zhBookNames = useBookNames("zh-CN");
+
+  const enLookupMap = useMemo((): LookupMap => {
+    return createLookupMap(enBookNames);
+  }, [enBookNames]);
+
+  const zhLookupMap = useMemo((): LookupMap => {
+    return createLookupMap(zhBookNames);
+  }, [zhBookNames]);
+
+  // Get the book abbreviation for any given book name, or null if not found.
+  const tryGetBkAbbrFn = useCallback(
+    (bkAnyName: string) => {
+      return (
+        tryGetBkAbbr(bkAnyName, enLookupMap) ??
+        tryGetBkAbbr(bkAnyName, zhLookupMap)
+      );
+    },
+    [enLookupMap, zhLookupMap],
   ) satisfies TryGetBkAbbrFn;
 
   return tryGetBkAbbrFn;
@@ -64,7 +91,7 @@ export function tryGetBkAbbr(
   bkAnyName: string,
   lookupMap: LookupMap,
 ): BkAbbr | undefined {
-  if (bkAnyName.length < 3) {
+  if (bkAnyName.length < 1) {
     return undefined;
   }
 

@@ -43,6 +43,12 @@ async function fetchSearchIndex(locale: SupportedLocale): Promise<SearchIndex> {
 
   const json = await readSearchIndexJson(response);
 
+  // The Chinese search index is very large, so we might not be able to load it.
+  console.log(
+    `Loaded search index json for ${locale}:`,
+    json.slice(1, 40) + "...",
+  );
+
   try {
     const exported = JSON.parse(json) as Record<string, string>;
 

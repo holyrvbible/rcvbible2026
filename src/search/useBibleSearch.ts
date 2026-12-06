@@ -3,8 +3,7 @@ import type { SupportedLocale } from "../data/localeTypes";
 import type { SearchHit } from "./searchTypes";
 import { loadSearchIndex, type SearchIndex } from "./loadSearchIndex";
 import { performSearch } from "./performSearch";
-import { useTryGetBkAbbr } from "../data/useTryGetBkAbbr";
-import { useBookNames } from "../data/useBookNames";
+import { useTryGetBkAbbrForAnyLocale } from "../data/useTryGetBkAbbr";
 import { searchByVrefs } from "./searchByVrefs";
 
 const LIMIT = 50;
@@ -18,8 +17,7 @@ export function useBibleSearch(locale: SupportedLocale) {
   const [index, setIndex] = useState<SearchIndex | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-  const bookNames = useBookNames(locale);
-  const tryGetBkAbbr = useTryGetBkAbbr(bookNames);
+  const tryGetBkAbbr = useTryGetBkAbbrForAnyLocale();
 
   useEffect(() => {
     let canceled = false;
