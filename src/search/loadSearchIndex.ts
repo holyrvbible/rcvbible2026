@@ -32,20 +32,25 @@ async function readSearchIndexJson(response: Response): Promise<string> {
 }
 
 async function fetchSearchIndex(locale: SupportedLocale): Promise<SearchIndex> {
-  const response = await fetch(`/search/${locale}.json.gz`);
+  const filename = `${locale}.json.gz`;
+  const response = await fetch(filename);
 
   if (!response.ok) {
     throw new Error(`Failed to load search index for ${locale}`);
   }
 
-  const exported = JSON.parse(await readSearchIndexJson(response)) as Record<
-    string,
-    string
-  >;
   const index = new Document(getSearchIndexOptions(locale));
 
-  for (const [key, data] of Object.entries(exported)) {
-    index.import(key, data);
+  const json = await readSearchIndexJson(response);
+
+  try {
+    const exported = JSON.parse(json) as Record<string, string>;
+
+    for (const [key, data] of Object.entries(exported)) {
+      index.import(key, data);
+    }
+  } catch (error) {
+    console.error(`Failed to parse search index from ${filename}:`, error);
   }
 
   return index;
