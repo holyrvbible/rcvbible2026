@@ -16,7 +16,6 @@ import {
   Center,
   SimpleGrid,
   Stack,
-  Text,
   TextInput,
   Title,
 } from "@mantine/core";
@@ -242,16 +241,13 @@ const MobileHome: React.FC = () => {
 
   return (
     <Stack gap="xs" px="sm" py="md" align="stretch" flex={1}>
-      <Stack gap={2} align="center">
+      <Stack align="center">
         <Title
           order={1}
           className={styles.title}
           fz="115%"
           dangerouslySetInnerHTML={{ __html: strings.websiteTitle }}
         />
-        <Text fz="80%" fs="italic" c="dimmed">
-          {strings.websiteSubtitle}
-        </Text>
       </Stack>
 
       <TextInput
@@ -326,7 +322,7 @@ const MobileTestamentColumn: React.FC<{
           <Stack gap={4}>
             <Title
               order={3}
-              fz="70%"
+              fz="80%"
               fw={550}
               tt="uppercase"
               style={{
@@ -350,7 +346,7 @@ const MobileTestamentColumn: React.FC<{
                       padding: 2,
                       color: "#4444cf",
                       borderRadius: 6,
-                      fontSize: "16px",
+                      fontSize: "105%",
                     }}
                   >
                     <span className={styles.bookNumber}>{num}</span>{" "}
