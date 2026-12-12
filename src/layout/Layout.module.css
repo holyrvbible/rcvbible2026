@@ -9,8 +9,8 @@
 .topBar {
   flex-shrink: 0;
   box-shadow: 0 5px 5px 0px rgba(0, 0, 0, 0.3);
-  /* Ensure the <main> content doesn't show above the shadow. */
-  z-index: 1;
+  /* Ensure the <main> content doesn't show above the shadow or TopBarMenu. */
+  z-index: 100;
 }
 
 .content {

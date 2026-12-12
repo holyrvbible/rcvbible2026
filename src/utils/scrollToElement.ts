@@ -14,6 +14,13 @@ export function smoothScrollToElement(id: string) {
   });
 }
 
+export function smoothScrollToTop() {
+  document.getElementsByTagName("main")[0].scrollTo({
+    top: 0,
+    behavior: "smooth",
+  });
+}
+
 export function jumpToElement(
   id: string,
   glowOnce?: (id: string) => void,
