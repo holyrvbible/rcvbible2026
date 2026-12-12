@@ -139,7 +139,7 @@ const MenuOptions: React.FC<{
     <table cellPadding={0} cellSpacing={0} border={0}>
       <tbody>
         <tr>
-          <th>{strings?.verseTextSearch}</th>
+          <th>{strings?.bibleSearch}</th>
           <td>
             {/* Prevent the button from stretching to full width */}
             <Box display="inline-block">

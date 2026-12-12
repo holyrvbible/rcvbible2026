@@ -43,7 +43,7 @@ export const strings = {
   showNotes: "Show Notes",
   hideNotes: "Hide Notes",
   hideThisNote: "Hide this note",
-  notesAndReferences: "Notes & references",
+  notesAndReferences: "Notes & refs",
   show: "Show",
   showSuperscriptsInVerseText: "Show superscripts in verse text",
   chapterOfTotal: "{1} {2} of {3}",
@@ -61,7 +61,7 @@ export const strings = {
   searchListingOneVerse: "Listing verse for “{1}”.",
   searchListingVerses: "Listing verses for “{1}”.",
   searchResultsDialog: "Bible search results",
-  verseTextSearch: "Verse text search",
+  bibleSearch: "Bible search",
   startSearching: "Start Searching",
   feedback: "Feedback",
 } as const;

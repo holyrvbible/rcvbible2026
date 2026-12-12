@@ -63,7 +63,7 @@ export const strings: StringsData = {
   searchListingOneVerse: "列出“{1}”的经节。",
   searchListingVerses: "列出“{1}”的经节。",
   searchResultsDialog: "圣经搜索结果",
-  verseTextSearch: "经文搜索",
+  bibleSearch: "经文搜索",
   startSearching: "开始搜索",
   feedback: "反馈",
 };
