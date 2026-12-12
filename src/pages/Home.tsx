@@ -246,10 +246,10 @@ const MobileHome: React.FC = () => {
         <Title
           order={1}
           className={styles.title}
-          fz="105%"
+          fz="115%"
           dangerouslySetInnerHTML={{ __html: strings.websiteTitle }}
         />
-        <Text fz="70%" fs="italic" c="dimmed">
+        <Text fz="80%" fs="italic" c="dimmed">
           {strings.websiteSubtitle}
         </Text>
       </Stack>
@@ -296,7 +296,7 @@ const MobileHome: React.FC = () => {
 
       <FadeLine />
 
-      <BackToTopButton label={strings.backToTop} style={{ fontSize: "80%" }} />
+      <BackToTopButton label={strings.backToTop} style={{ fontSize: "90%" }} />
     </Stack>
   );
 };
@@ -311,7 +311,7 @@ const MobileTestamentColumn: React.FC<{
     <Stack gap={8}>
       <Title
         order={2}
-        fz="80%"
+        fz="90%"
         fw={550}
         ta="center"
         style={{ fontFamily: "serif" }}
@@ -326,7 +326,7 @@ const MobileTestamentColumn: React.FC<{
           <Stack gap={4}>
             <Title
               order={3}
-              fz="55%"
+              fz="70%"
               fw={550}
               tt="uppercase"
               style={{
@@ -347,16 +347,14 @@ const MobileTestamentColumn: React.FC<{
                     to={linkTo(abbr)}
                     style={{
                       justifyContent: "flex-start",
-                      padding: 4,
+                      padding: 2,
                       color: "#4444cf",
                       borderRadius: 6,
-                      fontSize: "14px",
+                      fontSize: "16px",
                     }}
                   >
                     <span className={styles.bookNumber}>{num}</span>{" "}
-                    <Text span size="14px">
-                      {bookNames[abbr].full}
-                    </Text>
+                    {bookNames[abbr].full}
                   </LinkButton>
                 );
               })}
