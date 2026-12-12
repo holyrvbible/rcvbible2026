@@ -17,8 +17,21 @@ export function usePageZoom() {
     setZoomPercent(pageZoom.getZoomPercent());
   }, [setZoomPercent]);
 
+  const setPageZoomPercent = useCallback(
+    (pct: number) => {
+      pageZoom.setZoomPercent(pct);
+      setZoomPercent(pct);
+    },
+    [setZoomPercent],
+  );
+
   return useMemo(
-    () => ({ zoomPercent, zoomIn, zoomOut, setZoomPercent }),
-    [zoomIn, zoomOut, zoomPercent, setZoomPercent],
+    () => ({
+      zoomPercent,
+      zoomIn,
+      zoomOut,
+      setZoomPercent: setPageZoomPercent,
+    }),
+    [zoomIn, zoomOut, zoomPercent, setPageZoomPercent],
   );
 }
