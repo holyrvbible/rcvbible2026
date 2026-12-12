@@ -7,7 +7,7 @@ import { useStrings } from "../data/useStrings";
 import { usePageZoom } from "../utils/usePageZoom";
 import { useBilingual } from "../utils/useBilingual";
 import { SmoothTooltip } from "../components/SmoothTooltip";
-import { Box, Checkbox, Collapse, Divider, Group } from "@mantine/core";
+import { Box, Checkbox, Collapse, Group } from "@mantine/core";
 import { BkAbbr } from "../data/bibleMetadata";
 import { useBookNames } from "../data/useBookNames";
 import type { LocaleBookNames } from "../data/localeTypes";
@@ -100,17 +100,13 @@ export const TopBarMenu: React.FC<{
       <div className={styles.menu}>
         <Collapse expanded={opened}>
           <div className={styles.menuContent} onClick={onClose}>
-            <MenuOptions searchInputRef={searchInputRef} />
-
-            <Divider color="#555" />
-
             <b>{strings?.oldTestament}</b>
             <BookLinks abbrs={BkAbbr.slice(0, 39)} bookNames={bookNames} />
 
-            <Divider color="#555" mt={6} />
-
             <b>{strings?.newTestament}</b>
             <BookLinks abbrs={BkAbbr.slice(39)} bookNames={bookNames} />
+
+            <MenuOptions searchInputRef={searchInputRef} />
 
             <Box mt={10} fz="85%">
               {strings?.feedback}:{" "}
@@ -136,26 +132,8 @@ const MenuOptions: React.FC<{
   const strings = useStrings();
 
   return (
-    <table cellPadding={0} cellSpacing={0} border={0}>
+    <table cellPadding={0} cellSpacing={0} border={0} style={{ margin: 0 }}>
       <tbody>
-        <tr>
-          <th>{strings?.bibleSearch}</th>
-          <td>
-            {/* Prevent the button from stretching to full width */}
-            <Box display="inline-block">
-              <div
-                className={styles.button}
-                role="button"
-                tabIndex={0}
-                onClick={() => {
-                  searchInputRef.current?.focus();
-                }}
-              >
-                {strings?.startSearching}
-              </div>
-            </Box>
-          </td>
-        </tr>
         <tr>
           <th>{strings?.fontZoom}</th>
           <td>
@@ -302,6 +280,24 @@ const MenuOptions: React.FC<{
                 {strings?.show}
               </Group>
             </SmoothTooltip>
+          </td>
+        </tr>
+        <tr>
+          <th>{strings?.bibleSearch}</th>
+          <td>
+            {/* Prevent the button from stretching to full width */}
+            <Box display="inline-block">
+              <div
+                className={styles.button}
+                role="button"
+                tabIndex={0}
+                onClick={() => {
+                  searchInputRef.current?.focus();
+                }}
+              >
+                {strings?.startSearching}
+              </div>
+            </Box>
           </td>
         </tr>
       </tbody>
