@@ -4,8 +4,6 @@
   flex-direction: column;
   gap: 12px;
   align-items: center;
-  max-width: 100vw;
-  overflow-x: hidden;
 }
 
 .titleBox {
@@ -44,7 +42,6 @@
   gap: 20px;
   display: flex;
   flex-direction: column;
-  width: 100vw;
   padding: 0 16px;
 }
 
